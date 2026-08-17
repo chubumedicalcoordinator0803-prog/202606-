@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>脳神経外科 経営指標ダッシュボード｜2026年7月</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --card:#ffffff; --ink:#172033; --muted:#6b7280;
+    --navy:#183153; --blue:#3f6fa6; --sky:#8fb4d8; --mint:#6aa89a;
+    --gold:#d8a94b; --line:#e6eaf0; --soft:#eef4fa; --danger:#c85d5d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.55}
+  .wrap{max-width:1240px;margin:0 auto;padding:30px 24px 48px}
+  .hero{background:linear-gradient(135deg,#17304f,#335f8f);color:#fff;border-radius:22px;padding:30px 34px;box-shadow:0 14px 36px rgba(24,49,83,.16)}
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.82;font-weight:700}
+  h1{margin:5px 0 8px;font-size:32px;line-height:1.25}
+  .hero p{margin:0;max-width:900px;color:#e7eef6;font-size:15px}
+  .hero .tag{display:inline-block;margin-top:16px;padding:7px 12px;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:rgba(255,255,255,.08);font-size:13px}
+  .section-title{font-size:18px;margin:28px 0 12px;font-weight:800;color:#22324b}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 15px;box-shadow:0 4px 16px rgba(30,45,70,.05)}
+  .kpi .label{font-size:12px;color:var(--muted);font-weight:700}.kpi .value{font-size:28px;font-weight:850;margin:4px 0 1px}.kpi .sub{font-size:12px;color:var(--muted)}
+  .up{color:#247664;font-weight:800}
+  .grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 4px 16px rgba(30,45,70,.05)}
+  .card h3{font-size:16px;margin:0 0 5px}.note{font-size:12px;color:var(--muted);margin-bottom:14px}
+  .bars{display:flex;align-items:flex-end;gap:18px;height:210px;padding:14px 8px 0;border-bottom:1px solid var(--line)}
+  .bar-group{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .bar{width:64%;min-width:34px;border-radius:9px 9px 2px 2px;background:linear-gradient(180deg,var(--blue),#6f98c2);position:relative;transition:.2s}
+  .bar.avg{background:#c9d4df}.bar.jun{background:#8fb4d8}.bar.jul{background:#3f6fa6}
+  .bar:hover{filter:brightness(.97);transform:translateY(-2px)}
+  .bar-val{position:absolute;left:50%;transform:translateX(-50%);top:-25px;font-size:12px;font-weight:800;white-space:nowrap}
+  .bar-lab{font-size:12px;color:var(--muted);margin-top:8px;text-align:center}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{background:#f0f4f8;color:#42526a;text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 9px;border-bottom:1px solid #edf0f4;vertical-align:middle}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}.strong{font-weight:800;color:#173f68}
+  .pill{display:inline-block;padding:3px 8px;border-radius:999px;background:#eef5f3;color:#2f6e61;font-size:11px;font-weight:700}
+  .surgery{display:grid;grid-template-columns:150px 1fr 68px;gap:10px;align-items:center;margin:9px 0}
+  .surgery .track{height:12px;border-radius:999px;background:#eef1f5;overflow:hidden}.surgery .fill{height:100%;background:linear-gradient(90deg,#345f8d,#7aa3c9);border-radius:999px}.surgery .n{text-align:right;font-weight:800}
+  .flow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .flow .step{flex:1;min-width:130px;background:#f7fafc;border:1px solid var(--line);border-radius:14px;padding:13px 10px;text-align:center}.flow .step b{display:block;font-size:20px;color:#214e79}.arrow{color:#90a0b3;font-size:18px;font-weight:900}
+  .message{border-left:5px solid var(--mint);background:#f2f8f6;padding:16px 18px;border-radius:0 14px 14px 0;font-size:14px}
+  .foot{margin-top:24px;color:#7a8493;font-size:11px;line-height:1.7}
+  .smallcaps{font-size:11px;letter-spacing:.08em;color:#758196;font-weight:800;text-transform:uppercase}
+  @media(max-width:900px){.kpis,.grid3{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.wrap{padding:18px 12px 36px}.hero{padding:24px}.flow .step{min-width:45%}}
+  @media(max-width:560px){.kpis,.grid3{grid-template-columns:1fr}.flow .step{min-width:100%}.arrow{display:none}h1{font-size:26px}.surgery{grid-template-columns:120px 1fr 45px}}
+  @media print{body{background:#fff}.wrap{max-width:none;padding:0}.hero,.card,.kpi{box-shadow:none}.hero{border-radius:0}.card,.kpi{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Neurosurgery Management Dashboard</div>
+    <h1>脳神経外科 経営指標ダッシュボード</h1>
+    <p>2026年6月に脳神経外科医2名が赴任。診療体制整備後の患者受入、手術機能、単価、収益、地域流入の変化を一元化して確認します。</p>
+    <div class="tag">対象：2025年度月平均 vs 2026年6月 vs 2026年7月</div>
+  </header>
+
+  <div class="section-title">1｜7月の主要KPI</div>
+  <section class="kpis">
+    <div class="kpi"><div class="label">新入院患者数</div><div class="value">19<span style="font-size:14px">人</span></div><div class="sub"><span class="up">+5人</span> ｜ 6月比</div></div>
+    <div class="kpi"><div class="label">脳神経外科手術</div><div class="value">8<span style="font-size:14px">件</span></div><div class="sub"><span class="up">+7件</span> ｜ 6月比</div></div>
+    <div class="kpi"><div class="label">入院単価</div><div class="value">103,413<span style="font-size:14px">円</span></div><div class="sub">2025年度平均 65,409円</div></div>
+    <div class="kpi"><div class="label">入院収益</div><div class="value">3,619<span style="font-size:14px">万円</span></div><div class="sub">2025年度平均の約7.1倍</div></div>
+  </section>
+
+  <div class="section-title">2｜経営指標を一元化</div>
+  <section class="card">
+    <table>
+      <thead><tr><th>区分</th><th>指標</th><th style="text-align:right">2025年度月平均</th><th style="text-align:right">2026年6月</th><th style="text-align:right">2026年7月</th><th style="text-align:right">6月→7月</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill">入院</span></td><td>新入院患者数</td><td class="num">1.9人</td><td class="num">14人</td><td class="num strong">19人</td><td class="num up">+5人</td></tr>
+        <tr><td><span class="pill">入院</span></td><td>延入院患者数</td><td class="num">78.3人日</td><td class="num">197人日</td><td class="num strong">350人日</td><td class="num up">+153人日</td></tr>
+        <tr><td><span class="pill">入院</span></td><td>入院単価</td><td class="num">65,409円</td><td class="num">98,421円</td><td class="num strong">103,413円</td><td class="num up">+4,992円</td></tr>
+        <tr><td><span class="pill">入院</span></td><td>入院収益</td><td class="num">512万円</td><td class="num">1,939万円</td><td class="num strong">3,619万円</td><td class="num up">+1,681万円</td></tr>
+        <tr><td><span class="pill">手術</span></td><td>脳神経外科手術</td><td class="num">—</td><td class="num">1件</td><td class="num strong">8件</td><td class="num up">+7件</td></tr>
+        <tr><td><span class="pill">手術</span></td><td>全身麻酔</td><td class="num">—</td><td class="num">4件</td><td class="num strong">8件</td><td class="num up">+4件</td></tr>
+        <tr><td><span class="pill">地域連携</span></td><td>紹介入院</td><td class="num">—</td><td class="num">2人</td><td class="num strong">6人</td><td class="num up">+4人</td></tr>
+        <tr><td><span class="pill">外来</span></td><td>外来患者数</td><td class="num">37.8人</td><td class="num">39人</td><td class="num strong">68人</td><td class="num up">+29人</td></tr>
+        <tr><td><span class="pill">外来</span></td><td>外来初診患者数</td><td class="num">2.8人</td><td class="num">4人</td><td class="num strong">5人</td><td class="num up">+1人</td></tr>
+        <tr><td><span class="pill">外来</span></td><td>外来単価</td><td class="num">13,188円</td><td class="num">10,472円</td><td class="num strong">18,027円</td><td class="num up">+7,555円</td></tr>
+        <tr><td><span class="pill">外来</span></td><td>外来収益</td><td class="num">50万円</td><td class="num">41万円</td><td class="num strong">123万円</td><td class="num up">+82万円</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="section-title">3｜診療体制整備後の変化</div>
+  <section class="grid2">
+    <div class="card">
+      <h3>新入院患者数</h3><div class="note">2025年度月平均 → 6月 → 7月</div>
+      <div class="bars">
+        <div class="bar-group"><div class="bar avg" style="height:10%"><span class="bar-val">1.9</span></div><div class="bar-lab">2025年度<br>月平均</div></div>
+        <div class="bar-group"><div class="bar jun" style="height:74%"><span class="bar-val">14</span></div><div class="bar-lab">2026年6月</div></div>
+        <div class="bar-group"><div class="bar jul" style="height:100%"><span class="bar-val">19</span></div><div class="bar-lab">2026年7月</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>入院収益</h3><div class="note">単位：万円</div>
+      <div class="bars">
+        <div class="bar-group"><div class="bar avg" style="height:14%"><span class="bar-val">512</span></div><div class="bar-lab">2025年度<br>月平均</div></div>
+        <div class="bar-group"><div class="bar jun" style="height:54%"><span class="bar-val">1,939</span></div><div class="bar-lab">2026年6月</div></div>
+        <div class="bar-group"><div class="bar jul" style="height:100%"><span class="bar-val">3,619</span></div><div class="bar-lab">2026年7月</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-title">4｜手術機能の立ち上がり</div>
+  <section class="grid2">
+    <div class="card">
+      <h3>脳神経外科手術件数</h3><div class="note">施設基準データ：4月 0 → 5月 0 → 6月 1 → 7月 8件</div>
+      <div class="bars">
+        <div class="bar-group"><div class="bar avg" style="height:2%"><span class="bar-val">0</span></div><div class="bar-lab">4月</div></div>
+        <div class="bar-group"><div class="bar avg" style="height:2%"><span class="bar-val">0</span></div><div class="bar-lab">5月</div></div>
+        <div class="bar-group"><div class="bar jun" style="height:13%"><span class="bar-val">1</span></div><div class="bar-lab">6月</div></div>
+        <div class="bar-group"><div class="bar jul" style="height:100%"><span class="bar-val">8</span></div><div class="bar-lab">7月</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>2026年7月 手術内訳</h3><div class="note">8件を術式別に表示</div>
+      <div class="surgery"><div>脳血管内手術</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="n">3件</div></div>
+      <div class="surgery"><div>減圧開頭術</div><div class="track"><div class="fill" style="width:66.7%"></div></div><div class="n">2件</div></div>
+      <div class="surgery"><div>経皮的脳血栓回収術</div><div class="track"><div class="fill" style="width:33.3%"></div></div><div class="n">1件</div></div>
+      <div class="surgery"><div>頭蓋内血腫除去術</div><div class="track"><div class="fill" style="width:33.3%"></div></div><div class="n">1件</div></div>
+      <div class="surgery"><div>頭蓋内腫瘍摘出術</div><div class="track"><div class="fill" style="width:33.3%"></div></div><div class="n">1件</div></div>
+      <div class="note" style="margin-top:15px">K1781 3件／K1492 2件／K178-42 1件／K1643 1件／K1692 1件</div>
+    </div>
+  </section>
+
+  <div class="section-title">5｜患者流入から収益まで</div>
+  <section class="card">
+    <div class="smallcaps">2026年7月 Patient Flow</div>
+    <div class="flow">
+      <div class="step"><span>紹介入院</span><b>6人</b></div><div class="arrow">→</div>
+      <div class="step"><span>新入院</span><b>19人</b></div><div class="arrow">→</div>
+      <div class="step"><span>延入院</span><b>350人日</b></div><div class="arrow">→</div>
+      <div class="step"><span>脳外科手術</span><b>8件</b></div><div class="arrow">→</div>
+      <div class="step"><span>入院単価</span><b>10.3万円</b></div><div class="arrow">→</div>
+      <div class="step"><span>入院収益</span><b>3,619万円</b></div>
+    </div>
+  </section>
+
+  <div class="section-title">6｜経営上の読み取り</div>
+  <section class="grid3">
+    <div class="card"><h3>① 患者受入</h3><p class="note" style="font-size:13px">新入院は昨年度月平均1.9人から6月14人、7月19人へ増加。診療体制整備後に入院受入が明確に拡大。</p></div>
+    <div class="card"><h3>② 高度急性期機能</h3><p class="note" style="font-size:13px">7月は脳血管内治療・開頭手術・血栓回収・腫瘍摘出まで複数領域で8件。全身麻酔も4件から8件へ増加。</p></div>
+    <div class="card"><h3>③ 収益化</h3><p class="note" style="font-size:13px">患者増だけでなく入院単価も10万円を超え、入院収益は3,619万円。量と診療密度が同時に上昇。</p></div>
+  </section>
+
+  <div class="section-title">7｜総括</div>
+  <section class="message">
+    <b>診療体制の再構築後、脳神経外科機能が立ち上がり始めている。</b><br>
+    2026年6月以降、新入院患者、手術、全身麻酔、入院単価、入院収益が同方向に改善。7月は新入院19人、脳神経外科手術8件、入院単価103,413円、入院収益3,619万円となった。現時点では2か月間の実績であり、今後は8月以降の持続性と、地域流入から手術・収益につながる患者導線を継続して確認する。
+  </section>
+
+  <div class="foot">
+    <b>データ出典：</b>入院患者数（診療科別）、新入院患者数（診療科別）、入院稼働額（診療科別）、入院単価（診療科別）、外来患者数（診療科別）、外来初診患者数（診療科別）、外来稼働額（診療科別）、外来単価（診療科別）、2026年開放型病院紹介リスト、急性期総合体制加算3 施設基準・経営分析 統合報告書（2026年7月度）。<br>
+    <b>注：</b>2025年度月平均は2025年4月～2026年3月の12か月平均。手術・紹介入院の昨年度月平均は本ダッシュボードでは比較値を設定していない。医師赴任と指標改善の時間的一致は確認できるが、因果関係の断定には追加検証が必要。
+  </div>
+</div>
+</body>
+</html>
